@@ -13,7 +13,11 @@ export function ContactSection() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorDetail, setErrorDetail] = useState('');
 
-  const webhookUrl = (import.meta.env.VITE_N8N_WEBHOOK_URL as string | undefined)?.trim();
+  const webhookUrl = (
+    window.__APP_CONFIG__?.VITE_N8N_WEBHOOK_URL ||
+    (import.meta.env.VITE_N8N_WEBHOOK_URL as string | undefined) ||
+    ''
+  ).trim();
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
