@@ -10,7 +10,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [videoFailed, setVideoFailed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const hasVideo = Boolean((project.videoMp4 || project.videoWebm) && !videoFailed);
+  const videoSrc = project.videoMp4 || project.videoWebm;
+  const hasVideo = Boolean(videoSrc && !videoFailed);
 
   const CategoryIcon =
     project.category === 'personal'
@@ -24,20 +25,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/50 transition-all hover:border-cyan-500/40 hover:bg-slate-900/80">
         {/* Media Preview Area (Video Loop -> Poster Image -> Clean Technical Fallback) */}
         <div className="relative aspect-video w-full overflow-hidden border-b border-slate-800/80 bg-slate-950">
-          {hasVideo ? (
+          {hasVideo && videoSrc ? (
             <video
+              src={videoSrc}
               autoPlay
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               poster={project.posterImage}
               onError={() => setVideoFailed(true)}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            >
-              {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
-              {project.videoMp4 && <source src={project.videoMp4} type="video/mp4" />}
-            </video>
+            />
           ) : project.posterImage ? (
             <img
               src={project.posterImage}
@@ -141,8 +140,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
               </button>
             </div>
             <div className="bg-black">
-              {hasVideo ? (
+              {hasVideo && videoSrc ? (
                 <video
+                  src={videoSrc}
                   autoPlay
                   loop
                   muted
@@ -150,10 +150,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   playsInline
                   poster={project.posterImage}
                   className="max-h-[75vh] w-full object-contain"
-                >
-                  {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
-                  {project.videoMp4 && <source src={project.videoMp4} type="video/mp4" />}
-                </video>
+                />
               ) : (
                 project.posterImage && (
                   <img
