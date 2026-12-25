@@ -176,16 +176,16 @@ export const PROFILES: Record<ProfileMode, ProfileData> = {
   ia: {
     mode: 'ia',
     shortLabel: 'IA & Automatización',
-    badgeText: 'Disponibilidad 100% Remota · Python · n8n · Sistemas RAG & MCP',
+    badgeText: 'Remoto / Híbrido / Presencial · Python · n8n · Sistemas RAG & MCP',
     ...SHARED_CONTACT,
     headline: 'Especialista en Automatización con IA, Python & Data Analytics | Sistemas RAG, n8n, APIs & BI',
-    location: 'Lima, Perú (Disponibilidad 100% Remota)',
+    location: 'Lima, Perú (Remoto / Híbrido / Presencial)',
     cvPdfPath: '/ottoluna_cv_ia_2026.pdf',
     cvPdfFilename: 'ottoluna_cv_ia_2026.pdf',
     summary:
-      'Ingeniero Electrónico (PUCP) especializado en automatización de procesos, ingeniería de datos en Python/SQL y desarrollo de soluciones prácticas con Inteligencia Artificial Generativa. Experiencia comprobada diseñando e implementando flujos automatizados en n8n, asistentes RAG en producción (ChromaDB, LangChain, Gemini API), servidores Model Context Protocol (MCP) conectados a bases SQL, bots multimodales para WhatsApp y Telegram, web scraping y sistemas de analítica y reportería ejecutiva (Python, SQL, Power BI). Enfocado en entregar soluciones robustas, medibles y de alto impacto operativo en entornos 100% remotos.',
+      'Ingeniero Electrónico (PUCP) especializado en automatización de procesos, ingeniería de datos en Python/SQL y desarrollo de soluciones prácticas con Inteligencia Artificial Generativa. Experiencia comprobada diseñando e implementando flujos automatizados en n8n, asistentes RAG en producción (ChromaDB, LangChain, Gemini API), servidores Model Context Protocol (MCP) conectados a bases SQL, bots multimodales para WhatsApp y Telegram, web scraping y sistemas de analítica y reportería ejecutiva (Python, SQL, Power BI). Enfocado en entregar soluciones robustas, medibles y de alto impacto operativo en entornos remotos, híbridos o presenciales.',
     stats: [
-      { value: '100% Remoto', label: 'Modalidad de Trabajo' },
+      { value: 'Flexible', label: 'Remoto / Híbrido / Presencial' },
       { value: '>106k', label: 'Fragmentos RAG en Prod' },
       { value: 'n8n · MCP · IA', label: 'Automatización & Agentes' },
       { value: 'Python · SQL · BI', label: 'Datos & Reportería' },
@@ -193,8 +193,8 @@ export const PROFILES: Record<ProfileMode, ProfileData> = {
     projectsSubtitle:
       'Flujos en n8n, asistentes RAG + MCP, bots multimodales con IA, pipelines en Python y proyectos personales como DrumScribe Studio.',
     contactSubtitle:
-      'Si buscas un especialista para automatizar procesos con IA, Python, flujos en n8n, sistemas RAG/MCP o analítica de datos en modalidad 100% remota, escríbeme aquí. Tu mensaje dispara una alerta directa a mi Telegram vía webhook.',
-    defaultSubject: 'Proyecto / Puesto Remoto IA & Automatización',
+      'Si buscas un especialista para automatizar procesos con IA, Python, flujos en n8n, sistemas RAG/MCP o analítica de datos (remoto, híbrido o presencial), escríbeme aquí. Tu mensaje dispara una alerta directa a mi Telegram vía webhook.',
+    defaultSubject: 'Proyecto / Puesto IA & Automatización',
     projectOrder: [
       'rag-mcp-telecom',
       'bvl-trading-scanner',
