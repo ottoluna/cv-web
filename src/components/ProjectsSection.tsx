@@ -1,21 +1,35 @@
-import { useState } from 'react';
-import { PROJECTS, type ProjectCategory } from '../data/cvData';
+import { useMemo, useState } from 'react';
+import { PROJECTS, type ProfileData, type ProjectCategory } from '../data/cvData';
 import { ProjectCard } from './ProjectCard';
 
-const CATEGORIES: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'Todos' },
-  { id: 'telecom', label: 'Telecom & IA' },
-  { id: 'automation', label: 'Automatización & Finanzas' },
-  { id: 'personal', label: 'Personal / Makers' },
-];
+interface ProjectsSectionProps {
+  profile: ProfileData;
+}
 
-export function ProjectsSection() {
+export function ProjectsSection({ profile }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
+
+  const categories: { id: ProjectCategory; label: string }[] = useMemo(
+    () => [
+      { id: 'all', label: 'Todos' },
+      { id: 'automation', label: 'Automatización & n8n' },
+      { id: 'telecom', label: profile.mode === 'ia' ? 'RAG, MCP & Python' : 'Telecom & IA' },
+      { id: 'personal', label: 'Personal / Makers' },
+    ],
+    [profile.mode]
+  );
+
+  const orderedProjects = useMemo(() => {
+    const orderMap = new Map(profile.projectOrder.map((id, idx) => [id, idx]));
+    return [...PROJECTS].sort(
+      (a, b) => (orderMap.get(a.id) ?? 99) - (orderMap.get(b.id) ?? 99)
+    );
+  }, [profile.projectOrder]);
 
   const filtered =
     activeCategory === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      ? orderedProjects
+      : orderedProjects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="proyectos" className="border-b border-slate-800/80 py-16 sm:py-20">
@@ -29,13 +43,12 @@ export function ProjectsSection() {
               Proyectos Profesionales y Personales
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
-              Soluciones de ingeniería RAN, pipelines RAG/MCP, bots en n8n y proyectos creativos
-              como <span className="text-slate-200 font-medium">DrumScribe Studio</span>.
+              {profile.projectsSubtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const active = activeCategory === cat.id;
               return (
                 <button

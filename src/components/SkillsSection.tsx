@@ -1,5 +1,9 @@
 import { Bot, Database, Globe, Radio } from 'lucide-react';
-import { SKILL_GROUPS, type SkillGroup } from '../data/cvData';
+import type { ProfileData, SkillGroup } from '../data/cvData';
+
+interface SkillsSectionProps {
+  profile: ProfileData;
+}
 
 function getIcon(name: SkillGroup['iconName']) {
   switch (name) {
@@ -14,7 +18,7 @@ function getIcon(name: SkillGroup['iconName']) {
   }
 }
 
-export function SkillsSection() {
+export function SkillsSection({ profile }: SkillsSectionProps) {
   return (
     <section id="habilidades" className="border-b border-slate-800/80 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -26,7 +30,7 @@ export function SkillsSection() {
         </h2>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {SKILL_GROUPS.map((group) => {
+          {profile.skillGroups.map((group) => {
             const Icon = getIcon(group.iconName);
             return (
               <div

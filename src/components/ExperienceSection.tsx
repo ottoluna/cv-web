@@ -1,7 +1,11 @@
 import { Briefcase, Calendar, GraduationCap } from 'lucide-react';
-import { EXPERIENCES } from '../data/cvData';
+import type { ProfileData } from '../data/cvData';
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  profile: ProfileData;
+}
+
+export function ExperienceSection({ profile }: ExperienceSectionProps) {
   return (
     <section id="experiencia" className="border-b border-slate-800/80 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -15,7 +19,7 @@ export function ExperienceSection() {
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
           {/* Timeline */}
           <div className="space-y-6 lg:col-span-2">
-            {EXPERIENCES.map((exp) => (
+            {profile.experiences.map((exp) => (
               <div
                 key={`${exp.company}-${exp.period}`}
                 className="relative rounded-2xl border border-slate-800/90 bg-slate-900/50 p-6 transition-colors hover:border-slate-700"
@@ -76,15 +80,15 @@ export function ExperienceSection() {
             </div>
 
             <div className="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-6">
-              <h3 className="text-base font-bold text-white">Cursos &amp; Capacitación</h3>
+              <h3 className="text-base font-bold text-white">Formación Continua</h3>
               <ul className="mt-4 space-y-3 text-sm text-slate-300">
-                <li className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
-                  <p className="font-medium text-white">Python para Ciencia de Datos</p>
-                  <p className="mt-0.5 font-mono text-xs text-slate-400">Sistemas UNI · 2020</p>
-                </li>
                 <li className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
                   <p className="font-medium text-white">Fundamentos de SQL Server</p>
                   <p className="mt-0.5 font-mono text-xs text-slate-400">DMC Perú · 2022</p>
+                </li>
+                <li className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                  <p className="font-medium text-white">Python para Ciencia de Datos</p>
+                  <p className="mt-0.5 font-mono text-xs text-slate-400">Sistemas UNI · 2020</p>
                 </li>
               </ul>
             </div>

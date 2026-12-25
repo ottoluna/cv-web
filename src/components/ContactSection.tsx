@@ -1,17 +1,25 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertCircle, Mail, MessageSquare, Phone, Send, Loader2 } from 'lucide-react';
-import { PROFILE } from '../data/cvData';
+import type { ProfileData } from '../data/cvData';
+
+interface ContactSectionProps {
+  profile: ProfileData;
+}
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error' | 'unconfigured';
 
-export function ContactSection() {
+export function ContactSection({ profile }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('Oportunidad Laboral / Entrevista');
+  const [subject, setSubject] = useState(profile.defaultSubject);
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorDetail, setErrorDetail] = useState('');
+
+  useEffect(() => {
+    setSubject(profile.defaultSubject);
+  }, [profile.defaultSubject]);
 
   const webhookUrl = (
     window.__APP_CONFIG__?.VITE_N8N_WEBHOOK_URL ||
@@ -22,7 +30,6 @@ export function ContactSection() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    // Anti-spam honeypot: pretend success silently if filled by a bot
     if (honeypot) {
       setStatus('success');
       return;
@@ -47,7 +54,7 @@ export function ContactSection() {
           email: email.trim(),
           subject,
           message: message.trim(),
-          source: PROFILE.domain,
+          source: `${profile.domain} (${profile.shortLabel})`,
           timestamp: new Date().toISOString(),
         }),
       });
@@ -79,26 +86,23 @@ export function ContactSection() {
               Conversemos
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Si buscas experiencia en optimización RAN 4G/5G, automatización con Python,
-              arquitecturas RAG/MCP o flujos en n8n, escríbeme aquí. Tu mensaje dispara una
-              alerta directa a mi <span className="font-semibold text-cyan-300">Telegram</span> vía
-              webhook.
+              {profile.contactSubtitle}
             </p>
 
             <div className="mt-8 space-y-4">
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={`mailto:${profile.email}`}
                 className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
               >
                 <Mail className="h-5 w-5 text-cyan-400" />
                 <div>
                   <span className="block text-xs text-slate-400">Correo electrónico</span>
-                  <span className="font-medium">{PROFILE.email}</span>
+                  <span className="font-medium">{profile.email}</span>
                 </div>
               </a>
 
               <a
-                href={PROFILE.whatsappUrl}
+                href={profile.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
@@ -106,7 +110,7 @@ export function ContactSection() {
                 <Phone className="h-5 w-5 text-cyan-400" />
                 <div>
                   <span className="block text-xs text-slate-400">Teléfono / WhatsApp</span>
-                  <span className="font-medium">{PROFILE.phone}</span>
+                  <span className="font-medium">{profile.phone}</span>
                 </div>
               </a>
 
@@ -126,7 +130,6 @@ export function ContactSection() {
               onSubmit={handleSubmit}
               className="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-6 sm:p-8"
             >
-              {/* Honeypot field */}
               <input
                 type="text"
                 name="companyFax"
@@ -180,12 +183,14 @@ export function ContactSection() {
                   onChange={(e) => setSubject(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
                 >
-                  <option value="Oportunidad Laboral / Entrevista">
-                    Oportunidad Laboral / Entrevista
+                  <option value="Proyecto / Puesto Remoto IA & Automatización">
+                    Proyecto / Puesto Remoto IA &amp; Automatización
                   </option>
-                  <option value="Consultoría RAN 4G/5G">Consultoría RAN 4G/5G</option>
-                  <option value="Proyecto Python / IA / n8n">
-                    Proyecto Python / IA / n8n
+                  <option value="Proyecto Python / RAG / n8n">
+                    Proyecto Python / RAG / n8n
+                  </option>
+                  <option value="Consultoría / Oportunidad RAN 4G/5G">
+                    Consultoría / Oportunidad RAN 4G/5G
                   </option>
                   <option value="Consulta General">Consulta General</option>
                 </select>
@@ -246,8 +251,8 @@ export function ContactSection() {
                   <span>
                     El webhook aún no está configurado en esta build (variable{' '}
                     <code>VITE_N8N_WEBHOOK_URL</code>). Mientras tanto puedes escribirme a{' '}
-                    <a href={`mailto:${PROFILE.email}`} className="underline">
-                      {PROFILE.email}
+                    <a href={`mailto:${profile.email}`} className="underline">
+                      {profile.email}
                     </a>
                     .
                   </span>
@@ -259,8 +264,8 @@ export function ContactSection() {
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
                     No se pudo enviar el mensaje ({errorDetail}). Por favor escríbeme directo a{' '}
-                    <a href={`mailto:${PROFILE.email}`} className="underline">
-                      {PROFILE.email}
+                    <a href={`mailto:${profile.email}`} className="underline">
+                      {profile.email}
                     </a>
                     .
                   </span>

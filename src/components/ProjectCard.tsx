@@ -10,7 +10,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [videoFailed, setVideoFailed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const videoSrc = project.videoMp4 || project.videoWebm;
+  const videoSrc = project.videoMp4;
   const hasVideo = Boolean(videoSrc && !videoFailed);
 
   const CategoryIcon =

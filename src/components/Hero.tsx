@@ -1,7 +1,11 @@
 import { ArrowRight, Download, MapPin, Send, Sparkles } from 'lucide-react';
-import { PROFILE } from '../data/cvData';
+import type { ProfileData } from '../data/cvData';
 
-export function Hero() {
+interface HeroProps {
+  profile: ProfileData;
+}
+
+export function Hero({ profile }: HeroProps) {
   return (
     <section
       id="perfil"
@@ -12,31 +16,31 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-medium text-cyan-300">
           <Sparkles className="h-3.5 w-3.5" />
-          <span>Telecomunicaciones 4G/5G · Python · IA &amp; Automatización</span>
+          <span>{profile.badgeText}</span>
         </div>
 
         <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          {PROFILE.name}
+          {profile.name}
         </h1>
         <p className="mt-3 max-w-3xl text-lg font-medium text-cyan-400 sm:text-xl">
-          {PROFILE.headline}
+          {profile.headline}
         </p>
 
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          {PROFILE.summary}
+          {profile.summary}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-cyan-400" />
-            {PROFILE.location}
+            {profile.location}
           </span>
           <span className="text-slate-700">•</span>
           <a
-            href={`mailto:${PROFILE.email}`}
+            href={`mailto:${profile.email}`}
             className="transition-colors hover:text-cyan-400"
           >
-            {PROFILE.email}
+            {profile.email}
           </a>
         </div>
 
@@ -58,8 +62,8 @@ export function Hero() {
           </a>
 
           <a
-            href={PROFILE.cvPdfPath}
-            download="ottoluna_cv_2026.pdf"
+            href={profile.cvPdfPath}
+            download={profile.cvPdfFilename}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-5 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
           >
             <Download className="h-4 w-4" />
@@ -68,7 +72,7 @@ export function Hero() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {PROFILE.stats.map((stat) => (
+          {profile.stats.map((stat) => (
             <div
               key={stat.label}
               className="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4 backdrop-blur-sm"
