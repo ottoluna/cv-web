@@ -180,8 +180,8 @@ export const PROFILES: Record<ProfileMode, ProfileData> = {
     ...SHARED_CONTACT,
     headline: 'Especialista en Automatización con IA, Python & Data Analytics | Sistemas RAG, n8n, APIs & BI',
     location: 'Lima, Perú (Disponibilidad 100% Remota)',
-    cvPdfPath: '/ottoluna_cv_remoto_ia_2026.pdf',
-    cvPdfFilename: 'ottoluna_cv_remoto_ia_2026.pdf',
+    cvPdfPath: '/ottoluna_cv_ia_2026.pdf',
+    cvPdfFilename: 'ottoluna_cv_ia_2026.pdf',
     summary:
       'Ingeniero Electrónico (PUCP) especializado en automatización de procesos, ingeniería de datos en Python/SQL y desarrollo de soluciones prácticas con Inteligencia Artificial Generativa. Experiencia comprobada diseñando e implementando flujos automatizados en n8n, asistentes RAG en producción (ChromaDB, LangChain, Gemini API), servidores Model Context Protocol (MCP) conectados a bases SQL, bots multimodales para WhatsApp y Telegram, web scraping y sistemas de analítica y reportería ejecutiva (Python, SQL, Power BI). Enfocado en entregar soluciones robustas, medibles y de alto impacto operativo en entornos 100% remotos.',
     stats: [
